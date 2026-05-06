@@ -1,0 +1,87 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class UC4 {
+
+    // UC3: Method to get player input
+    static int getPlayerInput() {
+        Scanner scanner = new Scanner(System.in);
+        int slot;
+        System.out.print("Enter a slot number (1-9): ");
+        slot = scanner.nextInt();
+        return slot;
+    }
+
+    // UC4: Method to convert slot number to row and column
+    static int[] getRowColumn(int slot) {
+        int[] rowCol = new int[2];
+
+        slot = slot - 1; // Convert to zero-based index
+
+        rowCol[0] = slot / 3; // Row
+        rowCol[1] = slot % 3; // Column
+
+        return rowCol;
+    }
+
+    public static void main(String[] args) {
+
+        // UC1: Create and initialize the 3x3 board
+        char[][] board = new char[3][3];
+
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                board[row][col] = '-';
+            }
+        }
+
+        // UC1: Print the board
+        System.out.println("Tic-Tac-Toe Board:");
+        System.out.println();
+
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                System.out.print(board[row][col] + " ");
+            }
+            System.out.println();
+        }
+
+        System.out.println();
+
+        // UC2: Random toss to decide who starts
+        Random random = new Random();
+        int toss = random.nextInt(2);
+
+        String currentPlayer;
+        char player1Symbol;
+        char player2Symbol;
+
+        if (toss == 0) {
+            currentPlayer = "Player 1";
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+        } else {
+            currentPlayer = "Player 2";
+            player1Symbol = 'O';
+            player2Symbol = 'X';
+        }
+
+        System.out.println("--- Toss Result ---");
+        System.out.println("Player 1 Symbol : " + player1Symbol);
+        System.out.println("Player 2 Symbol : " + player2Symbol);
+        System.out.println(currentPlayer + " will start the game!");
+        System.out.println();
+
+        // UC3: Get player input
+        System.out.println("--- Player Input ---");
+        System.out.println(currentPlayer + ", it's your turn!");
+        int slot = getPlayerInput();
+        System.out.println(currentPlayer + " selected slot: " + slot);
+        System.out.println();
+
+        // UC4: Convert slot to row and column
+        System.out.println("--- Slot Conversion ---");
+        int[] rowCol = getRowColumn(slot);
+        System.out.println("Slot " + slot + " maps to -> Row: " + rowCol[0] + ", Column: " + rowCol[1]);
+    }
+}
