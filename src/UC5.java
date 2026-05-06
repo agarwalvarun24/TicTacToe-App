@@ -1,7 +1,7 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class UC4 {
+public class UC5 {
 
     // UC3: Method to get player input
     static int getPlayerInput() {
@@ -22,6 +22,24 @@ public class UC4 {
         rowCol[1] = slot % 3; // Column
 
         return rowCol;
+    }
+
+    // UC5: Method to validate the move
+    static boolean isValidMove(char[][] board, int row, int col) {
+
+        // Check boundary conditions
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move! Slot is out of bounds.");
+            return false;
+        }
+
+        // Check if cell is already occupied
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move! Slot is already taken.");
+            return false;
+        }
+
+        return true; // Move is valid
     }
 
     public static void main(String[] args) {
@@ -83,5 +101,16 @@ public class UC4 {
         System.out.println("--- Slot Conversion ---");
         int[] rowCol = getRowColumn(slot);
         System.out.println("Slot " + slot + " maps to -> Row: " + rowCol[0] + ", Column: " + rowCol[1]);
+        System.out.println();
+
+        // UC5: Validate the move
+        System.out.println("--- Move Validation ---");
+        boolean valid = isValidMove(board, rowCol[0], rowCol[1]);
+
+        if (valid) {
+            System.out.println("Move is valid! Proceeding...");
+        } else {
+            System.out.println("Move rejected! Please try again.");
+        }
     }
 }
