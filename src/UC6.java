@@ -1,7 +1,7 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class UC5 {
+public class UC6 {
 
     // UC3: Method to get player input
     static int getPlayerInput() {
@@ -16,10 +16,10 @@ public class UC5 {
     static int[] getRowColumn(int slot) {
         int[] rowCol = new int[2];
 
-        slot = slot - 1; // Convert to zero-based index
+        slot = slot - 1;
 
-        rowCol[0] = slot / 3; // Row
-        rowCol[1] = slot % 3; // Column
+        rowCol[0] = slot / 3;
+        rowCol[1] = slot % 3;
 
         return rowCol;
     }
@@ -27,19 +27,35 @@ public class UC5 {
     // UC5: Method to validate the move
     static boolean isValidMove(char[][] board, int row, int col) {
 
-        // Check boundary conditions
         if (row < 0 || row > 2 || col < 0 || col > 2) {
             System.out.println("Invalid move! Slot is out of bounds.");
             return false;
         }
 
-        // Check if cell is already occupied
         if (board[row][col] != '-') {
             System.out.println("Invalid move! Slot is already taken.");
             return false;
         }
 
-        return true; // Move is valid
+        return true;
+    }
+
+    // UC6: Method to update the board
+    static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+        System.out.println("Board updated with '" + symbol + "' at Row: " + row + ", Column: " + col);
+    }
+
+    // UC1: Method to print the board
+    static void printBoard(char[][] board) {
+        System.out.println();
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                System.out.print(board[row][col] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println();
     }
 
     public static void main(String[] args) {
@@ -53,18 +69,9 @@ public class UC5 {
             }
         }
 
-        // UC1: Print the board
+        // UC1: Print the initial board
         System.out.println("Tic-Tac-Toe Board:");
-        System.out.println();
-
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                System.out.print(board[row][col] + " ");
-            }
-            System.out.println();
-        }
-
-        System.out.println();
+        printBoard(board);
 
         // UC2: Random toss to decide who starts
         Random random = new Random();
@@ -109,6 +116,17 @@ public class UC5 {
 
         if (valid) {
             System.out.println("Move is valid! Proceeding...");
+            System.out.println();
+
+            // UC6: Update the board
+            System.out.println("--- Board Update ---");
+            char currentSymbol = currentPlayer.equals("Player 1") ? player1Symbol : player2Symbol;
+            updateBoard(board, rowCol[0], rowCol[1], currentSymbol);
+
+            // Print updated board
+            System.out.println("Updated Board:");
+            printBoard(board);
+
         } else {
             System.out.println("Move rejected! Please try again.");
         }
