@@ -1,7 +1,7 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class UC9 {
+public class UC10 {
 
     // UC3: Method to get player input
     static int getPlayerInput() {
@@ -108,19 +108,34 @@ public class UC9 {
             return true;
         }
 
-        return false; // No win found
+        return false;
     }
 
-    // UC8: Method to check for a draw
+    // UC10: Method to check for a draw
     static boolean checkDraw(char[][] board) {
+
+        // Counting Logic & Boolean Flag
+        int emptyCells = 0;
+        boolean drawFound = false;
+
+        // Loop Traversal - scan every cell
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 if (board[row][col] == '-') {
-                    return false;
+                    emptyCells++; // Count empty cells
                 }
             }
         }
-        return true;
+
+        // Display remaining cells info
+        System.out.println("Empty cells remaining: " + emptyCells);
+
+        // If no empty cells remain, it's a draw
+        if (emptyCells == 0) {
+            drawFound = true;
+        }
+
+        return drawFound;
     }
 
     public static void main(String[] args) {
@@ -218,7 +233,7 @@ public class UC9 {
                 gameOver = true;
             }
 
-            // UC8: Check for draw
+            // UC10: Check for draw
             else if (checkDraw(board)) {
                 System.out.println("============================");
                 System.out.println("It's a DRAW! Well played!");
