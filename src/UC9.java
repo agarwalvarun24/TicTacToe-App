@@ -1,7 +1,7 @@
 import java.util.Random;
 import java.util.Scanner;
 
-public class UC8 {
+public class UC9 {
 
     // UC3: Method to get player input
     static int getPlayerInput() {
@@ -69,23 +69,25 @@ public class UC8 {
         System.out.println();
     }
 
-    // UC8: Method to check for a win
+    // UC9: Method to check for a win
     static boolean checkWin(char[][] board, char symbol) {
 
-        // Check rows
+        // Check all 3 rows
         for (int row = 0; row < 3; row++) {
             if (board[row][0] == symbol &&
                 board[row][1] == symbol &&
                 board[row][2] == symbol) {
+                System.out.println("Winning combination: Row " + row);
                 return true;
             }
         }
 
-        // Check columns
+        // Check all 3 columns
         for (int col = 0; col < 3; col++) {
             if (board[0][col] == symbol &&
                 board[1][col] == symbol &&
                 board[2][col] == symbol) {
+                System.out.println("Winning combination: Column " + col);
                 return true;
             }
         }
@@ -94,6 +96,7 @@ public class UC8 {
         if (board[0][0] == symbol &&
             board[1][1] == symbol &&
             board[2][2] == symbol) {
+            System.out.println("Winning combination: Diagonal (top-left to bottom-right)");
             return true;
         }
 
@@ -101,10 +104,11 @@ public class UC8 {
         if (board[0][2] == symbol &&
             board[1][1] == symbol &&
             board[2][0] == symbol) {
+            System.out.println("Winning combination: Diagonal (top-right to bottom-left)");
             return true;
         }
 
-        return false;
+        return false; // No win found
     }
 
     // UC8: Method to check for a draw
@@ -112,11 +116,11 @@ public class UC8 {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 if (board[row][col] == '-') {
-                    return false; // Empty cell found, game still ongoing
+                    return false;
                 }
             }
         }
-        return true; // No empty cells, it's a draw
+        return true;
     }
 
     public static void main(String[] args) {
@@ -179,10 +183,13 @@ public class UC8 {
                 // UC3: Get player input with validation loop
                 while (true) {
                     slot = getPlayerInput();
+
+                    // UC4: Convert slot to row and column
                     rowCol = getRowColumn(slot);
 
+                    // UC5: Validate the move
                     if (isValidMove(board, rowCol[0], rowCol[1])) {
-                        break; // Valid move, exit loop
+                        break;
                     } else {
                         System.out.println("Slot already taken or invalid! Try again.");
                     }
@@ -203,7 +210,7 @@ public class UC8 {
             // Print updated board
             printBoard(board);
 
-            // UC8: Check for win
+            // UC9: Check for win
             if (checkWin(board, currentSymbol)) {
                 System.out.println("============================");
                 System.out.println(currentPlayer + " WINS! Congratulations!");
